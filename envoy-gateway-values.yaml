@@ -1,0 +1,6 @@
+# Optionnel : personnalisation du control plane Envoy Gateway
+config:
+  envoyGateway:
+    provider:
+      type: Kubernetes
+

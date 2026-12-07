@@ -1,0 +1,65 @@
+apiVersion: zarf.dev/v1beta1
+kind: ZarfPackageConfig
+metadata:
+  name: platform-gitops-stack
+  version: 1.0.0
+  description: "Stack Envoy Gateway + cert-manager + Argo CD déployée via Zarf"
+
+components:
+  - name: envoy-gateway
+    charts:
+      - name: eg
+        namespace: envoy-gateway-system
+        oci:
+          url: oci://docker.io/envoyproxy/gateway-helm
+          ref:
+            tag: v1.10.0
+        valuesFiles:
+          - path: envoy-gateway-values.yaml
+    images:
+      - name: docker.io/envoyproxy/gateway:v1.10.0
+
+  - name: cert-manager
+    charts:
+      - name: cert-manager
+        namespace: cert-manager
+        oci:
+          url: oci://quay.io/jetstack/charts/cert-manager
+          ref:
+            tag: v1.21.3
+        valuesFiles:
+          - path: cert-manager-values.yaml
+    images:
+      - name: quay.io/jetstack/cert-manager-cainjector:v1.21.3
+      - name: quay.io/jetstack/cert-manager-controller:v1.21.3
+      - name: quay.io/jetstack/cert-manager-startupapicheck:v1.21.3
+      - name: quay.io/jetstack/cert-manager-webhook:v1.21.3
+      - name: quay.io/jetstack/cert-manager-acmesolver:v1.21.3
+      - name: quay.io/jetstack/cert-manager-cainjector:sha256-083d0e906f8eb44e255fe4ff817ae54e49f9ed82e22f1011bb4e9e4f4b8a641f.sig
+      - name: quay.io/jetstack/cert-manager-controller:sha256-9f4f96a33c7774cef24466fcd85031997531a03a8d117f151126baa8d1290dcc.sig
+      - name: quay.io/jetstack/cert-manager-startupapicheck:sha256-1c519d4afca1413d1e4ccd78bdc756184418ab55a34569a3b3de39d32f9974e1.sig
+      - name: quay.io/jetstack/cert-manager-webhook:sha256-055ac8e9de6a0ba6763794838fe38944acc650f68ebe1b01dd8be079e580f458.sig
+      - name: quay.io/jetstack/cert-manager-acmesolver:sha256-c8c1225bb2fe8ab37a330b77f0d8c2ee6a41210fcb54fc07ca606ab9a022b8b7.sig
+
+  - name: argocd
+    charts:
+      - name: argo-cd
+        namespace: argocd
+        helmRepository:
+          url: https://argoproj.github.io/argo-helm
+          name: argo-cd
+          version: 10.20.4
+        valuesFiles:
+          - path: argocd-values.yaml
+    images:
+      - name: ecr-public.aws.com/docker/library/redis:8.6.4-alpine
+      - name: ghcr.io/dexidp/dex:v2.46.1
+      - name: quay.io/argoproj/argocd:v3.6.4
+      - name: quay.io/argoproj/argocd:sha256-49f36ec5292e8009ef43e6404bdc123d59c0d52f992f9a6c9ec85e011a735121.att
+
+  - name: gateway-config
+    manifests:
+      - name: envoy-ingress-resources
+        files:
+          - manifests/gateway.yaml
+          - manifests/argocd-route.yaml

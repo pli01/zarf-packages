@@ -1,0 +1,32 @@
+crds:
+  enabled: true
+config:
+  apiVersion: controller.config.cert-manager.io/v1alpha1
+  kind: ControllerConfiguration
+  enableGatewayAPI: true
+extraArgs:
+  - --logging-format=json
+resources:
+  limits:
+    memory: 100Mi
+  requests:
+    memory: 100Mi
+    cpu: 300m
+webhook:
+  extraArgs:
+    - --logging-format=json
+  resources:
+    limits:
+      memory: 50Mi
+    requests:
+      memory: 50Mi
+      cpu: 10m
+cainjector:
+  extraArgs:
+    - --logging-format=json
+  resources:
+    limits:
+      memory: 100Mi
+    requests:
+      memory: 100Mi
+      cpu: 10m
