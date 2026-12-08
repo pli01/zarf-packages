@@ -9,6 +9,7 @@ spec:
       namespace: envoy-gateway-system
   hostnames:
     - "argocd.exemple.local"
+    - "argocd.127.0.0.1.nip.io"
   rules:
     - matches:
         - path:

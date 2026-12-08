@@ -1,4 +1,9 @@
+# demo config only
+global:
+  domain: argocd.127.0.0.1.nip.io
 configs:
   params:
     server.insecure: true
-
+  secret:
+    ## intentionaly left visible for demo purpose
+    argocdServerAdminPassword: $2b$10$WhRsvJswqhtqqkJucVckq.KFuX2nijmbiIcXbJOWeoYJbOsIqfH4a
