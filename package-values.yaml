@@ -1,0 +1,6 @@
+# fichier de valeurs du package par défaut (sans secrets en clair) 
+#
+argocd:
+    configs:
+        secret:
+            argocdServerAdminPassword: ""

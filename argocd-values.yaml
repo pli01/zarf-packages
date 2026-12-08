@@ -6,4 +6,4 @@ configs:
     server.insecure: true
   secret:
     ## intentionaly left visible for demo purpose
-    argocdServerAdminPassword: $2b$10$WhRsvJswqhtqqkJucVckq.KFuX2nijmbiIcXbJOWeoYJbOsIqfH4a
+    #argocdServerAdminPassword: $2b$10$WhRsvJswqhtqqkJucVckq.KFuX2nijmbiIcXbJOWeoYJbOsIqfH4a
