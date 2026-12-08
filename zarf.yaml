@@ -59,6 +59,9 @@ components:
           version: 10.20.4
         valuesFiles:
           - path: argocd-values.yaml
+        values:
+          - sourcePath: argocd
+            targetPath: .
     images:
       - name: ecr-public.aws.com/docker/library/redis:8.6.4-alpine
       - name: ghcr.io/dexidp/dex:v2.46.1

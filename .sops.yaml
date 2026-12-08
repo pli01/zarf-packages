@@ -1,0 +1,8 @@
+keys:
+  - &dev_ci age1w3w0g0luhk80wg40mhcyrh7hqdtqecj73g2z9wrr5k0kz7vlc32strgd0a
+
+creation_rules:
+  - path_regex: ^.*\.enc\.(yaml|json)$
+    key_groups:
+      - age:
+        - *dev_ci
