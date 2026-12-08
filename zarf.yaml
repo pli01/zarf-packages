@@ -2,7 +2,7 @@ apiVersion: zarf.dev/v1beta1
 kind: ZarfPackageConfig
 metadata:
   name: platform-gitops-stack
-  version: 1.0.1
+  version: 1.0.2
   description: "Stack Envoy Gateway + cert-manager + Argo CD déployée via Zarf"
 
 components:
