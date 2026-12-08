@@ -2,13 +2,14 @@ apiVersion: zarf.dev/v1beta1
 kind: ZarfPackageConfig
 metadata:
   name: platform-gitops-stack
-  version: 1.0.0
+  version: 1.0.1
   description: "Stack Envoy Gateway + cert-manager + Argo CD déployée via Zarf"
 
 components:
   - name: envoy-gateway
     charts:
       - name: eg
+        releaseName: eg
         namespace: envoy-gateway-system
         oci:
           url: oci://docker.io/envoyproxy/gateway-helm
@@ -19,9 +20,15 @@ components:
     images:
       - name: docker.io/envoyproxy/gateway:v1.10.0
 
+  - name: envoy-dataplane-images
+    images:
+      - name: docker.io/envoyproxy/envoy:distroless-v1.40.2
+      - name: docker.io/envoyproxy/ratelimit:5ae0682e
+
   - name: cert-manager
     charts:
       - name: cert-manager
+        releaseName: cert-manager
         namespace: cert-manager
         oci:
           url: oci://quay.io/jetstack/charts/cert-manager
@@ -44,6 +51,7 @@ components:
   - name: argocd
     charts:
       - name: argo-cd
+        releaseName: argocd
         namespace: argocd
         helmRepository:
           url: https://argoproj.github.io/argo-helm
