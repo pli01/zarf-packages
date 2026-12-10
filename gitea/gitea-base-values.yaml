@@ -2,14 +2,19 @@
 # pas de cache externe (Valkey / Redis)
 valkey:
   enabled: false
+valkey-cluster:
+  enabled: false
 
 # pas de base de données externe (CloudNativePG / PostgreSQL)
+postgresql-ha:
+  enabled: false
+
 cloudnativePG:
   enabled: false
 
 # Conservation des données sur un disque persistant (PVC)
 persistence:
-  enabled: true
+  enabled: false
   size: 10Gi
 
 gitea:
@@ -44,3 +49,4 @@ gatewayAPI:
         sectionName: https
       hostnames:
       - git.127.0.0.1.nip.io
+
