@@ -2,8 +2,8 @@ apiVersion: zarf.dev/v1beta1
 kind: ZarfPackageConfig
 metadata:
   name: platform-gitops-stack
-  version: 1.0.2
-  description: "Stack Envoy Gateway + cert-manager + Argo CD déployée via Zarf"
+  version: 1.0.3
+  description: "Stack Envoy Gateway + cert-manager + gitea + Argo CD déployée via Zarf"
 
 values:
   files:
@@ -51,6 +51,24 @@ components:
       - name: quay.io/jetstack/cert-manager-startupapicheck:sha256-1c519d4afca1413d1e4ccd78bdc756184418ab55a34569a3b3de39d32f9974e1.sig
       - name: quay.io/jetstack/cert-manager-webhook:sha256-055ac8e9de6a0ba6763794838fe38944acc650f68ebe1b01dd8be079e580f458.sig
       - name: quay.io/jetstack/cert-manager-acmesolver:sha256-c8c1225bb2fe8ab37a330b77f0d8c2ee6a41210fcb54fc07ca606ab9a022b8b7.sig
+
+  - name: gitea
+    charts:
+      - name: gitea
+        oci:
+          url: oci://registry-1.docker.io/giteacharts/gitea
+          ref:
+            tag: 12.7.0
+        namespace: zarf
+        releaseName: gitea
+        valuesFiles:
+          - path: gitea/gitea-base-values.yaml
+    images:
+      - name: docker.io/library/busybox:latest
+      - name: docker.gitea.com/gitea:1.27.0-rootless
+      - name: docker.io/bitnamilegacy/pgpool:4.6.3-debian-12-r0
+      - name: docker.io/bitnamilegacy/postgresql-repmgr:17.6.0-debian-12-r2
+      - name: docker.io/bitnamilegacy/valkey-cluster:8.1.3-debian-12-r3
 
   - name: argocd
     charts:

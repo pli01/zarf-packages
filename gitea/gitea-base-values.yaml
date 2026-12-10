@@ -1,0 +1,22 @@
+gitea:
+  config:
+    server:
+      DOMAIN: git.127.0.0.1.nip.io
+      ROOT_URL: https://git.127.0.0.1.nip.io # HTTPS recommandé pour l'authentification Git
+      DISABLE_SSH: true            # Désactive le serveur SSH interne et masque les liens SSH
+
+ingress:
+  enabled: false
+
+# Exposition unique via HTTP(S)
+gatewayAPI:
+  enabled: true
+  core:
+    httpRoute:
+      enabled: true
+      parentRefs:
+      - name: main-gateway
+        namespace: envoy-gateway-system
+        sectionName: https
+      hostnames:
+      - git.127.0.0.1.nip.io

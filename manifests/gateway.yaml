@@ -1,7 +1,7 @@
 apiVersion: cert-manager.io/v1
 kind: ClusterIssuer
 metadata:
-  name: selfsigned-issuer # À remplacer par letsencrypt-prod en environnement exposé
+  name: selfsigned-issuer
 spec:
   selfSigned: {}
 ---
@@ -28,15 +28,29 @@ spec:
       allowedRoutes:
         namespaces:
           from: All
-    - name: https
+    # Listener 1 : couvre git.127.0.0.1.nip.io et argocd.127.0.0.1.nip.io
+    - name: https-nip
       protocol: HTTPS
       port: 443
+      hostname: "*.127.0.0.1.nip.io"
       tls:
         mode: Terminate
         certificateRefs:
           - kind: Secret
-            name: main-gateway-tls # Créé automatiquement par cert-manager
+            name: nip-io-tls
       allowedRoutes:
         namespaces:
           from: All
-
+    # Listener 2 : couvre argocd.exemple.local
+    - name: https-local
+      protocol: HTTPS
+      port: 443
+      hostname: "argocd.exemple.local"
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - kind: Secret
+            name: argocd-local-tls
+      allowedRoutes:
+        namespaces:
+          from: All
