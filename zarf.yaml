@@ -20,7 +20,7 @@ components:
           ref:
             tag: v1.10.0
         valuesFiles:
-          - path: envoy-gateway-values.yaml
+          - path: envoy-gateway/envoy-gateway-values.yaml
     images:
       - name: docker.io/envoyproxy/gateway:v1.10.0
 
@@ -39,7 +39,7 @@ components:
           ref:
             tag: v1.21.3
         valuesFiles:
-          - path: cert-manager-values.yaml
+          - path: cert-manager/cert-manager-values.yaml
     images:
       - name: quay.io/jetstack/cert-manager-cainjector:v1.21.3
       - name: quay.io/jetstack/cert-manager-controller:v1.21.3
@@ -80,7 +80,7 @@ components:
           name: argo-cd
           version: 10.20.4
         valuesFiles:
-          - path: argocd-values.yaml
+          - path: argocd/argocd-values.yaml
         values:
           - sourcePath: ".argocd"
             targetPath: "."
