@@ -1,14 +1,38 @@
+# config minimal dev
+# pas de cache externe (Valkey / Redis)
+valkey:
+  enabled: false
+
+# pas de base de données externe (CloudNativePG / PostgreSQL)
+cloudnativePG:
+  enabled: false
+
+# Conservation des données sur un disque persistant (PVC)
+persistence:
+  enabled: true
+  size: 10Gi
+
 gitea:
   config:
     server:
       DOMAIN: git.127.0.0.1.nip.io
-      ROOT_URL: https://git.127.0.0.1.nip.io # HTTPS recommandé pour l'authentification Git
-      DISABLE_SSH: true            # Désactive le serveur SSH interne et masque les liens SSH
+      ROOT_URL: https://git.127.0.0.1.nip.io # HTTPS pour l'authentification Git
+      DISABLE_SSH: true            # pas de serveur SSH interne et masque les liens SSH
 
+    database:
+      DB_TYPE: sqlite3
+    session:
+      PROVIDER: memory
+    cache:
+      ADAPTER: memory
+    queue:
+      TYPE: level
+
+# pas d'ingress
 ingress:
   enabled: false
 
-# Exposition unique via HTTP(S)
+# gatewayAPI: Exposition unique via HTTP(S)
 gatewayAPI:
   enabled: true
   core:
