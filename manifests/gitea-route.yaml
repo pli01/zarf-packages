@@ -1,0 +1,41 @@
+---
+# Route HTTPRoute manquante pour Gitea
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: gitea-http
+  namespace: gitea
+spec:
+  parentRefs:
+    - name: main-gateway
+      namespace: envoy-gateway-system
+      sectionName: https-nip
+    - name: main-gateway
+      namespace: envoy-gateway-system
+      sectionName: https-gitea-local
+  hostnames:
+    - "git.exemple.local"
+    - "git.127.0.0.1.nip.io"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: gitea-http # À confirmer selon le nom du Service Kubernetes dans le namespace gitea
+          port: 3000
+---
+# Évite les erreurs 504 sur les gros git push/clone HTTP
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: gitea-git-timeouts
+  namespace: gitea
+spec:
+  targetRefs:
+  - group: gateway.networking.k8s.io
+    kind: HTTPRoute
+    name: gitea-http # Vérifiez le nom exact avec : kubectl get httproute -n gitea
+  timeout:
+    http:
+      requestTimeout: 0s

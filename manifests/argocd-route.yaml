@@ -23,18 +23,3 @@ spec:
       backendRefs:
         - name: argocd-server
           port: 80
----
-# Évite les erreurs 504 sur les gros git push/clone HTTP
-apiVersion: gateway.envoyproxy.io/v1alpha1
-kind: BackendTrafficPolicy
-metadata:
-  name: gitea-git-timeouts
-  namespace: gitea
-spec:
-  targetRefs:
-  - group: gateway.networking.k8s.io
-    kind: HTTPRoute
-    name: gitea-http # Vérifiez le nom exact avec : kubectl get httproute -n gitea
-  timeout:
-    http:
-      requestTimeout: 0s

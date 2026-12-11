@@ -54,3 +54,16 @@ spec:
       allowedRoutes:
         namespaces:
           from: All
+    # Listener 3 : couvre git.exemple.local
+    - name: https-gitea-local
+      protocol: HTTPS
+      port: 443
+      hostname: "git.exemple.local"
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - kind: Secret
+            name: gitea-local-tls
+      allowedRoutes:
+        namespaces:
+          from: All

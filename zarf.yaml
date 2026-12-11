@@ -93,3 +93,4 @@ components:
         files:
           - manifests/gateway.yaml
           - manifests/argocd-route.yaml
+          - manifests/gitea-route.yaml
