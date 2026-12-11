@@ -46,7 +46,10 @@ gatewayAPI:
       parentRefs:
       - name: main-gateway
         namespace: envoy-gateway-system
-        sectionName: https
+        sectionName: https-nip
+      - name: main-gateway
+        namespace: envoy-gateway-system
+        sectionName: https-gitea-local
       hostnames:
       - git.127.0.0.1.nip.io
-
+      - git.exemple.local
