@@ -63,6 +63,10 @@ components:
         releaseName: gitea
         valuesFiles:
           - path: gitea/gitea-base-values.yaml
+        values:
+          - sourcePath: ".gitea"
+            targetPath: "."
+
     images:
       - name: docker.io/library/busybox:latest
       - name: docker.gitea.com/gitea:1.27.0-rootless
@@ -91,6 +95,7 @@ components:
     manifests:
       - name: envoy-ingress-resources
         files:
+          - manifests/cert-manager.yaml
           - manifests/gateway.yaml
           - manifests/argocd-route.yaml
           - manifests/gitea-route.yaml

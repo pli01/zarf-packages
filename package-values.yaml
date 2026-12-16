@@ -4,3 +4,10 @@ argocd:
     configs:
         secret:
             argocdServerAdminPassword: ""
+
+gitea:
+  gitea:
+    admin:
+      username: ""
+      email: ""
+      password: ""
