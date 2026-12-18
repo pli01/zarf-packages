@@ -7,3 +7,12 @@ configs:
   secret:
     ## intentionaly left visible for demo purpose
     #argocdServerAdminPassword: $2b$10$WhRsvJswqhtqqkJucVckq.KFuX2nijmbiIcXbJOWeoYJbOsIqfH4a
+server:
+  httproute:
+    enabled: true
+    parentRefs:
+      - name: main-gateway
+        namespace: envoy-gateway-system
+        sectionName: https-nip
+    hostnames:
+      - argocd.127.0.0.1.nip.io

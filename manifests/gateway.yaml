@@ -35,29 +35,29 @@ spec:
       allowedRoutes:
         namespaces:
           from: All
-    # Listener 2 : couvre argocd.exemple.local
+    # Listener 2 : couvre *.exemple.local
     - name: https-local
       protocol: HTTPS
       port: 443
-      hostname: "argocd.exemple.local"
+      hostname: "*.exemple.local"
       tls:
         mode: Terminate
         certificateRefs:
           - kind: Secret
-            name: argocd-local-tls
+            name: local-tls
       allowedRoutes:
         namespaces:
           from: All
-    # Listener 3 : couvre git.exemple.local
-    - name: https-gitea-local
-      protocol: HTTPS
-      port: 443
-      hostname: "git.exemple.local"
-      tls:
-        mode: Terminate
-        certificateRefs:
-          - kind: Secret
-            name: gitea-local-tls
-      allowedRoutes:
-        namespaces:
-          from: All
+#    # Listener 3 : couvre git.exemple.local
+#    - name: https-gitea-local
+#      protocol: HTTPS
+#      port: 443
+#      hostname: "git.exemple.local"
+#      tls:
+#        mode: Terminate
+#        certificateRefs:
+#          - kind: Secret
+#            name: gitea-local-tls
+#      allowedRoutes:
+#        namespaces:
+#          from: All

@@ -59,7 +59,7 @@ components:
           url: oci://registry-1.docker.io/giteacharts/gitea
           ref:
             tag: 12.7.0
-        namespace: zarf
+        namespace: gitea
         releaseName: gitea
         valuesFiles:
           - path: gitea/gitea-base-values.yaml
@@ -82,6 +82,7 @@ components:
           version: 10.20.4
         valuesFiles:
           - path: argocd/argocd-values.yaml
+          - path: argocd/app-values.yaml
         values:
           - sourcePath: ".argocd"
             targetPath: "."
@@ -99,3 +100,18 @@ components:
           - manifests/gateway.yaml
           - manifests/argocd-route.yaml
           - manifests/gitea-route.yaml
+          - manifests/podinfo-route.yaml
+
+  - name: oci-helm
+    charts:
+      - name: argocd-apps
+        helmRepository:
+          url: https://argoproj.github.io/argo-helm
+          version: 1.6.1
+        namespace: podinfo-oci
+        releaseName: argocd-apps
+        valuesFiles:
+          - path: apps/values.yaml
+    images:
+      - name: ghcr.io/stefanprodan/charts/podinfo:6.9.2
+      - name: ghcr.io/stefanprodan/podinfo:6.9.2
